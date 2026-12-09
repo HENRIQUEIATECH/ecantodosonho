@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E CANTO DO SONHO — Jesu Potassi</title>
+    <meta name="description" content="E CANTO DO SONHO: A Odisseia de Fé, Arte e Revelações, por Jesu Potassi. eBook Kindle (ASIN: B0CWS69F52).">
+
+    <!-- Importação das fontes clássicas com serifas (Playfair Display e Lora) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS para estrutura responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuração de fontes e cores personalizadas -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'Georgia', '"Times New Roman"', 'serif'],
+                        serif: ['"Lora"', 'Georgia', '"Times New Roman"', 'serif'],
+                    },
+                    colors: {
+                        graphite: {
+                            DEFAULT: '#2C2C2C',
+                            dark: '#1E1E1E',
+                            muted: '#555555',
+                            light: '#767676',
+                        },
+                        gold: {
+                            subtle: '#B59E6E',
+                            border: '#E5DFD3',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos Clássicos Complementares */
+        body {
+            background-color: #FFFFFF;
+            color: #2C2C2C;
+            font-family: 'Lora', Georgia, 'Times New Roman', serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Ornamento tipográfico clássico */
+        .classic-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2.5rem auto;
+            color: #B59E6E;
+        }
+
+        .classic-divider::before,
+        .classic-divider::after {
+            content: "";
+            height: 1px;
+            width: 80px;
+            background: linear-gradient(90deg, transparent, #D6CFC2, transparent);
+        }
+
+        .classic-divider span {
+            padding: 0 1rem;
+            font-size: 1.1rem;
+            letter-spacing: 0.25em;
+        }
+
+        /* Moldura clássica da capa do livro com proporção 2:3 */
+        .book-cover-frame {
+            box-shadow: 
+                0 20px 35px -10px rgba(44, 44, 44, 0.16),
+                0 8px 15px -6px rgba(44, 44, 44, 0.08),
+                inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+        }
+
+        .book-cover-frame:hover {
+            transform: translateY(-4px);
+            box-shadow: 
+                0 28px 45px -12px rgba(44, 44, 44, 0.22),
+                0 12px 20px -8px rgba(44, 44, 44, 0.10);
+        }
+
+        /* Efeito de lombada sutil na capa */
+        .book-spine-effect::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 14px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.28) 0%, rgba(0,0,0,0.08) 45%, rgba(255,255,255,0.12) 100%);
+            pointer-events: none;
+            border-top-left-radius: 0.375rem;
+            border-bottom-left-radius: 0.375rem;
+        }
+
+        /* Animação suave de aparição ao rolar */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.85s ease-out, transform 0.85s ease-out;
+        }
+
+        .reveal-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Controle de tamanho de fonte dinâmico para leitura */
+        .synopsis-text {
+            font-size: var(--reading-font-size, 1.075rem);
+            line-height: 1.95;
+            transition: font-size 0.2s ease;
+        }
+    </style>
+</head>
+<body class="bg-white text-graphite selection:bg-stone-200 selection:text-graphite-dark">
+
+    <!-- Barra discreta superior com controles de conforto de leitura -->
+    <nav aria-label="Controles de leitura" class="w-full border-b border-stone-100 bg-white/95 backdrop-blur-sm sticky top-0 z-30">
+        <div class="max-w-3xl mx-auto px-6 sm:px-10 py-3 flex items-center justify-between text-xs text-graphite-light">
+            <a href="https://iartium.com/ecantodosonho/" target="_blank" rel="noopener noreferrer" class="font-serif italic hover:text-graphite transition-colors">
+                iartium.com/ecantodosonho
+            </a>
+            <div class="flex items-center space-x-2">
+                <span class="hidden sm:inline text-[11px] uppercase tracking-widest text-stone-400 mr-1">Texto:</span>
+                <button id="btn-font-decrease" type="button" title="Diminuir tamanho da fonte" aria-label="Diminuir tamanho da fonte"
+                    class="w-8 h-8 rounded-full border border-stone-200 hover:border-graphite text-graphite flex items-center justify-center font-serif text-xs transition-colors">
+                    A-
+                </button>
+                <button id="btn-font-reset" type="button" title="Tamanho padrão da fonte" aria-label="Restaurar tamanho da fonte"
+                    class="w-8 h-8 rounded-full border border-stone-200 hover:border-graphite text-graphite flex items-center justify-center font-serif text-xs transition-colors">
+                    A
+                </button>
+                <button id="btn-font-increase" type="button" title="Aumentar tamanho da fonte" aria-label="Aumentar tamanho da fonte"
+                    class="w-8 h-8 rounded-full border border-stone-200 hover:border-graphite text-graphite flex items-center justify-center font-serif text-xs transition-colors">
+                    A+
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Container Principal Centralizado com amplo espaço nas laterais -->
+    <main class="max-w-[740px] mx-auto px-7 sm:px-14 md:px-16 py-14 sm:py-20 text-center">
+
+        <!-- 1. CABEÇALHO / TÍTULO PRINCIPAL -->
+        <header class="reveal-section is-visible mb-12">
+            <p class="text-xs uppercase tracking-[0.3em] text-graphite-light mb-4 font-serif">
+                Obra Literária
+            </p>
+            <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-wider text-graphite-dark leading-tight">
+                E CANTO DO SONHO
+            </h1>
+            <div class="classic-divider" aria-hidden="true">
+                <span>&#10087;</span>
+            </div>
+        </header>
+
+        <!-- 2. CAPA DO LIVRO (PNG com fallback elegante em proporção 2:3) -->
+        <section aria-label="Capa do livro" class="reveal-section is-visible flex flex-col items-center mb-10">
+            <div class="relative w-60 sm:w-64 md:w-72 aspect-[2/3] rounded-md overflow-hidden bg-stone-50 border border-stone-200 book-cover-frame book-spine-effect">
+                <!--
+                    Substitua 'capa-livro.png' pelo caminho real do arquivo PNG da capa do livro.
+                    Caso o arquivo local ainda não esteja presente, o fallback SVG clássico abaixo é exibido automaticamente.
+                -->
+                <img
+                    id="book-cover-img"
+                    src="capa-livro.png"
+                    alt="Capa do livro E CANTO DO SONHO de Jesu Potassi"
+                    class="w-full h-full object-cover"
+                    onerror="this.style.display='none'; document.getElementById('book-cover-fallback').classList.remove('hidden');"
+                >
+
+                <!-- Fallback Clássico caso capa-livro.png não seja encontrado -->
+                <div id="book-cover-fallback" class="hidden w-full h-full flex flex-col justify-between p-6 text-center bg-gradient-to-b from-stone-50 via-white to-stone-100 border-4 border-double border-stone-300 select-none">
+                    <div class="pt-2">
+                        <p class="text-[10px] uppercase tracking-[0.25em] text-graphite-light">Jesu Potassi</p>
+                        <div class="w-10 h-[1px] bg-stone-300 mx-auto my-2"></div>
+                    </div>
+
+                    <div class="my-auto px-2">
+                        <svg class="w-10 h-10 mx-auto mb-3 text-gold-subtle opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                            <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <h2 class="font-display text-lg font-bold tracking-wide text-graphite-dark leading-snug">
+                            E CANTO DO SONHO
+                        </h2>
+                        <p class="font-serif italic text-xs text-graphite-muted mt-2 leading-relaxed">
+                            A Odisseia de:<br>Fé, Arte e Revelações
+                        </p>
+                    </div>
+
+                    <div class="pb-1">
+                        <span class="inline-block text-[10px] tracking-widest uppercase text-stone-400 border border-stone-200 rounded px-2 py-0.5">
+                            capa-livro.png
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. METADADOS DO LIVRO -->
+        <section aria-label="Informações da edição" class="reveal-section mb-12 space-y-2.5">
+            <h2 class="font-display text-xl sm:text-2xl font-semibold text-graphite-dark leading-snug">
+                E CANTO DO SONHO: A Odisseia de : Fé, Arte e Revelações
+            </h2>
+            <p class="text-base sm:text-lg text-graphite">
+                por <span class="font-semibold tracking-wide">JESU POTASSI</span> <span class="text-graphite-muted text-sm">(Autor)</span>
+            </p>
+            <div class="pt-1 text-sm text-graphite-muted space-y-1">
+                <p><span class="font-medium text-graphite">Formato:</span> eBook Kindle</p>
+                <p><span class="font-medium text-graphite">ASIN:</span> <span class="tracking-wider">B0CWS69F52</span></p>
+            </div>
+
+            <!-- Botões de Ação e Compartilhamento -->
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <a href="http://www.amazon.com/dp/B0CWS69F52" target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto px-7 py-3 rounded-md bg-graphite text-white font-serif text-sm tracking-wider uppercase hover:bg-graphite-dark transition-all duration-300 shadow-sm hover:shadow">
+                    Acessar Página Oficial da Obra
+                </a>
+                <button id="btn-copy-link" type="button"
+                   class="w-full sm:w-auto px-5 py-3 rounded-md border border-stone-300 bg-white text-graphite font-serif text-sm tracking-wide hover:border-graphite hover:bg-stone-50 transition-all duration-300 flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4 text-graphite-muted" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                    </svg>
+                    <span id="copy-btn-text">Copiar Link</span>
+                </button>
+            </div>
+        </section>
+
+        <div class="classic-divider" aria-hidden="true">
+            <span>&#10022;</span>
+        </div>
+
+        <!-- 4. SEÇÃO SINOPSE -->
+        <section aria-labelledby="sinopse-heading" class="reveal-section my-12">
+            <h2 id="sinopse-heading" class="font-display text-2xl sm:text-3xl font-bold tracking-[0.2em] uppercase text-graphite-dark mb-3">
+                SINOPSE
+            </h2>
+            <h3 class="font-serif italic text-lg sm:text-xl text-graphite-muted mb-8">
+                A Odisseia de Castelo: Fé, Arte e Revelações
+            </h3>
+
+            <div class="synopsis-text space-y-6 text-graphite text-center">
+                <p>
+                    A História de Castelo começa em Sereno, um povoado goiano aparentemente tranquilo, onde ele vive com sua avó Dona Dorcina. Apesar da simplicidade e dos costumes ancestrais da avó, Castelo, um menino quieto e com rica imaginação, começa a perceber as fissuras na fachada pacata da cidade. Segredos familiares, a presença enigmática de missionários estrangeiros no Terreno, e um medalhão misterioso na olaria abandonada, tudo isso o leva a desvendar as complexidades de Sereno. A chegada de um pregador misterioso atua como catalisador, revelando as verdades ocultas do lugar e acentuando as tensões entre católicos e evangélicos.
+                </p>
+
+                <p>
+                    Em meio a essas descobertas, floresce o dom artístico de Castelo, que o permite expressar as profundezas da alma de Sereno em suas pinturas. No entanto, uma reviravolta familiar o força a deixar o povoado e se mudar para a capital. Ali, ele enfrenta o contraste da vida urbana, mas utiliza seu talento em trabalhos gráficos e têxteis para se sustentar e à sua família. Em um momento de crise pessoal, uma voz celestial o chama para pregar, dando início à sua jornada como evangelista.
+                </p>
+
+                <p>
+                    A vida na capital é desafiadora, marcada por dificuldades financeiras e desilusões com líderes religiosos. A situação se agrava com o divórcio de sua esposa, levando-o a um profundo desamparo. Atordoado, ele retorna ao Brasil, mas não para seu antigo lar, buscando refúgio em pequenas cidades onde sua fé é testada.
+                </p>
+
+                <p>
+                    A esperança ressurge quando Castelo troca uma pintura por uma bicicleta e decide pregar de cidade em cidade por Goiás. Sua jornada é uma odisseia de fé, marcada por uma recepção calorosa e até pela doação milagrosa de uma nova bicicleta e um encontro com um anjo. Impulsionado por sua missão, ele expande sua pregação para o Uruguai e Argentina, aproveitando seu conhecimento de espanhol.
+                </p>
+
+                <p>
+                    De volta a Goiás, ele recebe um violão e começa a compor toadas, unindo sua arte à sua fé. Eventualmente, Castelo desapega-se dos bens materiais, tornando-se um peregrino com apenas o essencial. Uma nova surpresa o aguarda: ele ganha um notebook, faz um curso online em Harvard e viaja para Portugal para pregar nas ruas, antes de retornar ao Brasil.
+                </p>
+
+                <p>
+                    A trajetória de Castelo é uma constante busca por sentido e um testemunho de fé, impulsionada pela saudade de sua avó Dona Dorcina, sua querida mãe e de suas filhas, e pelo amor que ele carrega no coração em cada passo de sua extraordinária jornada.
+                </p>
+            </div>
+        </section>
+
+        <div class="classic-divider" aria-hidden="true">
+            <span>&#10087;</span>
+        </div>
+
+        <!-- 5. SEÇÃO SOBRE O AUTOR -->
+        <section aria-labelledby="autor-heading" class="reveal-section mt-12 mb-10 flex flex-col items-center">
+            <!-- Foto do Autor em PNG com fallback elegante -->
+            <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden border-2 border-stone-200 p-1 bg-white shadow-md mb-6">
+                <div class="w-full h-full rounded-full overflow-hidden bg-stone-50 flex items-center justify-center relative">
+                    <!--
+                        Substitua 'autor-jesu-potassi.png' pelo arquivo PNG da foto do autor.
+                    -->
+                    <img
+                        id="author-photo-img"
+                        src="autor-jesu-potassi.png"
+                        alt="Foto do autor Jesu Potassi"
+                        class="w-full h-full object-cover"
+                        onerror="this.style.display='none'; document.getElementById('author-photo-fallback').classList.remove('hidden');"
+                    >
+
+                    <!-- Fallback Clássico caso autor-jesu-potassi.png não seja encontrado -->
+                    <div id="author-photo-fallback" class="hidden w-full h-full flex flex-col items-center justify-center text-graphite-light p-3 bg-stone-100">
+                        <svg class="w-12 h-12 text-stone-400 mb-1" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                        </svg>
+                        <span class="text-[9px] uppercase tracking-wider text-stone-400">autor.png</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-xs uppercase tracking-[0.25em] text-graphite-light mb-2">
+                Sobre o Autor
+            </p>
+            <h2 id="autor-heading" class="font-display text-2xl sm:text-3xl font-bold tracking-wider text-graphite-dark mb-7">
+                JESU POTASSI
+            </h2>
+
+            <blockquote class="synopsis-text italic text-graphite space-y-6 max-w-2xl mx-auto">
+                <p>
+                    "De suas raízes em uma pequena cidade brasileira a experiências globais, JESU POTASSI se tornou um mestre na arte de tecer narrativas atemporais. Sua obra, que harmoniza a rigorosa pesquisa histórica com a profunda exploração das emoções humanas, cativou uma enorme esfera de leitores em todo o mundo. Com dramas históricos envolventes, romances que tocam a alma e sutis pinceladas de humor e mistério, o escritor se firma como um dos grandes nomes da literatura contemporânea.
+                </p>
+                <p>
+                    Impulsionado por uma dedicação incansável e uma paixão inabalável pela condição humana, ele dá vida a personagens inesquecíveis e cenários grandiosos, transportando o leitor com impressionante autenticidade para épocas e culturas distintas."
+                </p>
+            </blockquote>
+        </section>
+
+    </main>
+
+    <!-- 6. RODAPÉ CLÁSSICO -->
+    <footer class="border-t border-stone-200 bg-stone-50/40 py-10 px-6 text-center">
+        <div class="max-w-[740px] mx-auto space-y-3">
+            <p class="font-display text-base font-semibold tracking-wider text-graphite-dark">
+                E CANTO DO SONHO
+            </p>
+            <p class="text-sm text-graphite-muted">
+                Página oficial:
+                <a href="https://iartium.com/ecantodosonho/" target="_blank" rel="noopener noreferrer"
+                   class="text-graphite underline decoration-stone-300 underline-offset-4 hover:decoration-graphite transition-colors">
+                    https://iartium.com/ecantodosonho/
+                </a>
+            </p>
+            <p class="text-xs text-graphite-light pt-2">
+                &copy; <span id="current-year"></span> Jesu Potassi. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Notificação flutuante discreta (substitui alert) -->
+    <div id="toast-notification" role="status" aria-live="polite"
+         class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-16 opacity-0 pointer-events-none bg-graphite-dark text-white font-serif text-sm px-5 py-2.5 rounded-full shadow-lg transition-all duration-300 z-50">
+        Link copiado para a área de transferência!
+    </div>
+
+    <!-- JavaScript para interatividade sutil, conforto de leitura e animações -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Atualiza o ano atual no rodapé
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+
+            // 2. Controle de tamanho da fonte para leitura confortável
+            let currentFontSize = 1.075; // em rem
+            const minFontSize = 0.925;
+            const maxFontSize = 1.35;
+            const step = 0.075;
+
+            const updateFontSize = () => {
+                document.documentElement.style.setProperty('--reading-font-size', `${currentFontSize}rem`);
+            };
+
+            document.getElementById('btn-font-decrease')?.addEventListener('click', () => {
+                if (currentFontSize > minFontSize) {
+                    currentFontSize = Math.max(minFontSize, +(currentFontSize - step).toFixed(3));
+                    updateFontSize();
+                }
+            });
+
+            document.getElementById('btn-font-reset')?.addEventListener('click', () => {
+                currentFontSize = 1.075;
+                updateFontSize();
+            });
+
+            document.getElementById('btn-font-increase')?.addEventListener('click', () => {
+                if (currentFontSize < maxFontSize) {
+                    currentFontSize = Math.min(maxFontSize, +(currentFontSize + step).toFixed(3));
+                    updateFontSize();
+                }
+            });
+
+            // 3. Copiar link oficial da obra com feedback visual
+            const copyBtn = document.getElementById('btn-copy-link');
+            const copyBtnText = document.getElementById('copy-btn-text');
+            const toast = document.getElementById('toast-notification');
+            const officialUrl = 'https://iartium.com/ecantodosonho/';
+
+            const showToast = (message) => {
+                if (!toast) return;
+                toast.textContent = message;
+                toast.classList.remove('translate-y-16', 'opacity-0');
+                setTimeout(() => {
+                    toast.classList.add('translate-y-16', 'opacity-0');
+                }, 2800);
+            };
+
+            copyBtn?.addEventListener('click', () => {
+                // Método compatível com iframes e navegadores modernos
+                const tempInput = document.createElement('input');
+                tempInput.value = officialUrl;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                tempInput.setSelectionRange(0, 99999);
+
+                try {
+                    document.execCommand('copy');
+                    if (copyBtnText) copyBtnText.textContent = 'Link Copiado';
+                    showToast('Link https://iartium.com/ecantodosonho/ copiado!');
+                    setTimeout(() => {
+                        if (copyBtnText) copyBtnText.textContent = 'Copiar Link';
+                    }, 2500);
+                } catch (err) {
+                    showToast('Não foi possível copiar automaticamente.');
+                } finally {
+                    document.body.removeChild(tempInput);
+                }
+            });
+
+            // 4. Animação suave ao rolar a página (IntersectionObserver)
+            const revealElements = document.querySelectorAll('.reveal-section');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.12
+                });
+
+                revealElements.forEach((el) => observer.observe(el));
+            } else {
+                revealElements.forEach((el) => el.classList.add('is-visible'));
+            }
+        });
+    </script>
+</body>
+</html>
